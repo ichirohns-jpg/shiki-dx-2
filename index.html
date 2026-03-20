@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>住まいと暮らしチェック｜志木モデル</title>
+<style>
+:root{
+  --bg:#f3f7f4;
+  --card:#ffffff;
+  --subcard:#f8fbf9;
+  --line:#dbe6df;
+  --main:#4f7f6a;
+  --main-dark:#3d6553;
+  --main-soft:#e8f2ec;
+  --text:#2f3a34;
+  --muted:#6c7871;
+  --yes:#d86f6f;
+  --no:#66b56e;
+  --back:#b8c1bb;
+  --restart:#5c625f;
+  --progress:#6ea486;
+  --tel-bg:#fff3e3;
+  --tel-text:#db6a00;
+  --note-bg:#e8f1ff;
+  --note-text:#195ca8;
+  --fixed-bg:#f3e8fa;
+  --fixed-text:#7b2fa2;
+  --shadow:0 14px 32px rgba(29,52,42,.08);
+  --radius:24px;
+}
+
+*{box-sizing:border-box}
+
+html{
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(180deg,#f8fbf9 0%, #f2f6f3 100%);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  color:var(--text);
+}
+
+.wrap{
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+  padding:18px 14px 28px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid #edf3ef;
+  padding:20px 16px 24px;
+}
+
+.hero{
+  background:linear-gradient(135deg,#f4faf6 0%, #ebf5ef 100%);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:18px 16px;
+  margin-bottom:18px;
+}
+
+.badge{
+  display:inline-block;
+  background:#dfeee6;
+  color:var(--main-dark);
+  border-radius:999px;
+  padding:7px 12px;
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+h1{
+  font-size:30px;
+  line-height:1.45;
+  text-align:center;
+  color:var(--main-dark);
+  margin:0 0 14px;
+  letter-spacing:.02em;
+}
+
+h2{
+  font-size:24px;
+  line-height:1.5;
+  color:var(--main-dark);
+  margin:0 0 12px;
+}
+
+p{
+  font-size:20px;
+  line-height:1.9;
+  margin:10px 0;
+}
+
+.small{
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.75;
+}
+
+.section{
+  margin-top:22px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+}
+
+button{
+  width:100%;
+  border:none;
+  border-radius:18px;
+  padding:22px 16px;
+  font-size:27px;
+  font-weight:800;
+  margin-top:14px;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transition:none !important;
+  transform:none !important;
+  box-shadow:none;
+}
+
+button:active,
+button:focus,
+button:hover{
+  transform:none !important;
+  scale:1 !important;
+  outline:none;
+}
+
+.start{
+  background:#93c8f5;
+  color:#fff;
+}
+
+.yes{
+  background:var(--yes);
+  color:#fff;
+}
+
+.no{
+  background:var(--no);
+  color:#fff;
+}
+
+.back{
+  background:var(--back);
+  color:#fff;
+}
+
+.restart{
+  background:var(--restart);
+  color:#fff;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.progress{
+  text-align:right;
+  font-size:17px;
+  font-weight:700;
+  color:var(--muted);
+}
+
+.bar{
+  height:12px;
+  background:#e3e9e5;
+  border-radius:999px;
+  overflow:hidden;
+  margin:10px 0 18px;
+}
+
+.barInner{
+  height:100%;
+  background:linear-gradient(90deg,var(--main),var(--progress));
+  transition:width .25s ease;
+}
+
+.domain{
+  display:inline-block;
+  background:var(--main-soft);
+  color:var(--main-dark);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.q{
+  font-size:26px;
+  line-height:1.8;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.resultBox{
+  background:linear-gradient(135deg,#edf7f0 0%, #e7f2eb 100%);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px 16px;
+}
+
+.stateTitle{
+  font-size:24px;
+  font-weight:800;
+  color:var(--main-dark);
+  text-align:center;
+  margin-bottom:6px;
+}
+
+.stateSub{
+  text-align:center;
+  font-size:16px;
+  color:var(--muted);
+}
+
+.riskCard{
+  background:var(--subcard);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px 14px 12px;
+  margin-top:12px;
+}
+
+.riskLabel{
+  font-size:22px;
+  font-weight:800;
+  color:var(--main-dark);
+  margin-bottom:4px;
+}
+
+.riskScore{
+  font-size:16px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.meter{
+  height:12px;
+  background:#e4ebe6;
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:10px;
+}
+
+.meterIn{
+  height:100%;
+  background:linear-gradient(90deg,var(--main),var(--progress));
+}
+
+ul{
+  margin:6px 0 0;
+  padding-left:1.25em;
+}
+
+li{
+  font-size:20px;
+  line-height:1.9;
+  margin:6px 0;
+}
+
+.tel{
+  display:block;
+  text-decoration:none;
+  background:var(--tel-bg);
+  color:var(--tel-text);
+  border-radius:16px;
+  padding:18px 16px;
+  margin-top:10px;
+  font-size:21px;
+  font-weight:800;
+}
+
+.note{
+  display:block;
+  text-decoration:none;
+  background:var(--note-bg);
+  color:var(--note-text);
+  border-radius:16px;
+  padding:16px;
+  margin-top:10px;
+  font-size:19px;
+  font-weight:800;
+}
+
+.fixed{
+  display:block;
+  text-decoration:none;
+  background:var(--fixed-bg);
+  color:var(--fixed-text);
+  border-radius:16px;
+  padding:16px;
+  margin-top:10px;
+  font-size:19px;
+  font-weight:800;
+}
+
+.subBox{
+  background:var(--subcard);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+}
+
+@media (max-width:560px){
+  .wrap{padding:14px 12px 24px}
+  .card{padding:18px 14px 22px}
+  h1{font-size:27px}
+  h2{font-size:23px}
+  p,li{font-size:19px}
+  .q{font-size:24px}
+  button{font-size:25px;padding:21px 14px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="app" class="card"></div>
+</div>
+
+<script>
+const STORAGE_KEY = "shiki_model_dx_v6";
+
+const domainInfo = {
+  house:{
+    label:"住宅・相続",
+    notes:[
+      {title:"オンラインセミナー｜住宅・相続①", url:"https://note.com/shiki_model/n/n55041d8e6282"},
+      {title:"オンラインセミナー｜住宅・相続②", url:"https://note.com/shiki_model/n/n932d5a92da11"}
+    ],
+    change:"住まいの管理や将来の話し合いが後回しになると、いざという時の判断が難しくなりやすくなります。",
+    firstStep:"家のことを将来どうするか、まず家族や身近な人と一度だけでも話題にしてみることが大切です。"
+  },
+  iso:{
+    label:"人間関係・孤立",
+    notes:[
+      {title:"オンラインセミナー｜人間関係・孤立①", url:"https://note.com/shiki_model/n/nc7f31adc2956"},
+      {title:"オンラインセミナー｜人間関係・孤立②", url:"https://note.com/shiki_model/n/ne7664dbc277d"}
+    ],
+    change:"相談や助けを求める機会が少ないと、暮らしの変化に気づくのが遅れやすくなります。",
+    firstStep:"緊急時に連絡できる相手や、気軽に相談できる相手を一人でも確認しておくことが安心につながります。"
+  },
+  life:{
+    label:"生活機能",
+    notes:[
+      {title:"オンラインセミナー｜生活機能①", url:"https://note.com/shiki_model/n/n762bbb192a9e"},
+      {title:"オンラインセミナー｜生活機能②", url:"https://note.com/shiki_model/n/n301c9a56898c"}
+    ],
+    change:"家事や移動、住まいの維持管理の負担が重なると、住み続ける力が少しずつ落ちていきやすくなります。",
+    firstStep:"掃除、買い物、段差、修繕など、どこが暮らしにくくなっているかを一つずつ言葉にしてみることが第一歩です。"
+  },
+  health:{
+    label:"健康",
+    notes:[
+      {title:"オンラインセミナー｜健康①", url:"https://note.com/shiki_model/n/nc70d0e3c1a46"},
+      {title:"オンラインセミナー｜健康②", url:"https://note.com/shiki_model/n/n42c3c6d6abd9"}
+    ],
+    change:"体調や意欲の変化が続くと、生活全体の安定や住まい方の判断にも影響しやすくなります。",
+    firstStep:"疲れやすさ、物忘れ、食事、服薬など、最近の変化を軽くメモして相談先に伝えられる形にしておくと役立ちます。"
+  },
+  money:{
+    label:"お金",
+    notes:[
+      {title:"オンラインセミナー｜お金", url:"https://note.com/shiki_model/n/n7c272fbcf633"}
+    ],
+    change:"支払い管理や将来費用の不安が強まると、住まいに関する判断を先送りしやすくなります。",
+    firstStep:"通帳・印鑑・支払いの流れ・固定費の不安などを整理し、誰に相談するかを決めておくことが大切です。"
+  },
+  end:{
+    label:"終活",
+    notes:[
+      {title:"オンラインセミナー｜終活", url:"https://note.com/shiki_model/n/n0eb4fcd03964"}
+    ],
+    change:"連絡先や希望の整理が進んでいないと、急な場面で本人も家族も迷いやすくなります。",
+    firstStep:"第一連絡先、医療や介護の希望、家財整理など、ひとつだけでも先に決めておくことが安心につながります。"
+  }
+};
+
+const questions = [
+  ["house","住宅・相続","庭の手入れや外回りの片付けを、以前より負担に感じることがある"],
+  ["house","住宅・相続","家の中に、数年以上使っていない部屋や物置状態の場所がある"],
+  ["house","住宅・相続","この家を将来どうするかについて、家族との話し合いが不足している"],
+  ["house","住宅・相続","家の権利証や境界に関する書類が、どこにあるかすぐには分からない"],
+  ["house","住宅・相続","今の家にあと何年住み続けるか、具体的なイメージが持てていない"],
+
+  ["iso","人間関係・孤立","近所に、ちょっとした困りごとを気軽に頼める相手がいない"],
+  ["iso","人間関係・孤立","家族や親戚と連絡を取り合うのは、数か月に一度あるかないかだ"],
+  ["iso","人間関係・孤立","地域の行事や趣味の集まりなど、外出の機会が以前より減っている"],
+  ["iso","人間関係・孤立","1日のうち、誰とも一言も会話をしない日がよくある"],
+  ["iso","人間関係・孤立","体調が悪くなった時に、すぐ連絡できる相手がいない"],
+
+  ["life","生活機能","重い買い物袋を持って歩くのが、以前より疲れやすくなった"],
+  ["life","生活機能","部屋の段差など、家の作りが不便だと感じることが増えた"],
+  ["life","生活機能","ゴミ出しや掃除など、当たり前の家事が少し面倒になり始めている"],
+  ["life","生活機能","電球交換や修繕など、家の維持管理を後回しにしている"],
+  ["life","生活機能","以前に比べて家の中で過ごす時間が長くなり、外出が億劫だ"],
+
+  ["health","健康","以前より『疲れが取れにくい』『体が重い』と感じることが増えた"],
+  ["health","健康","食事の準備が面倒で、簡単なものや同じ献立で済ませがちだ"],
+  ["health","健康","以前より、物忘れやうっかりが少し増えたと感じる"],
+  ["health","健康","楽しかった外出や趣味に、以前ほど関心が持てなくなった"],
+  ["health","健康","毎日飲んでいる薬の飲み忘れや管理に不安を感じ始めている"],
+
+  ["money","お金","通帳の記帳や、光熱費・税金の支払い管理を負担に感じている"],
+  ["money","お金","屋根や水回りの修理など、家の維持にかかる将来の費用が不安だ"],
+  ["money","お金","入院や施設入所が必要になった時の費用について、目処が立っていない"],
+  ["money","お金","通帳や印鑑の保管場所を、自分以外の誰も把握していない"],
+  ["money","お金","知らない電話や訪問販売など、お金のトラブルが起きそうで怖い"],
+
+  ["end","終活","急な体調不良時の『第一連絡先』を周囲と共有できていない"],
+  ["end","終活","家にある荷物や家財道具の整理が、まだあまり進んでいない"],
+  ["end","終活","自分の希望（医療や介護など）を書き残したものが、まだ何もない"],
+  ["end","終活","体力が落ちた時、今の家に住み続けるかどうかの判断を先送りにしている"],
+  ["end","終活","これからの自分や家のことについて、相談できる専門家や知人がいない"]
+];
+
+let currentIndex = 0;
+let answers = loadAnswers();
+const app = document.getElementById("app");
+
+function loadAnswers(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  }catch(e){
+    return [];
+  }
+}
+
+function saveAnswers(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+}
+
+function startScreen(){
+  const canResume = answers.length > 0 && answers.length < questions.length;
+  if(canResume){ currentIndex = answers.length; }
+
+  app.innerHTML = `
+    <div class="hero">
+      <div class="badge">志木モデル DXチェック</div>
+      <h1>住まいと暮らしチェック</h1>
+      <p>
+        このチェックは、単に点数で評価するためのものではありません。<br><br>
+        志木モデルでは、空き家は突然生まれるものではなく、暮らし・健康・人とのつながり・お金・将来準備の変化が重なり、判断が先送りされた結果として生まれると考えます。
+      </p>
+      <p>
+        この画面の目的は、今の状態を一度整理し、必要があれば<strong>社会福祉士をハブとする支援</strong>につながる入口をつくることです。
+      </p>
+      <p class="small">
+        30問を「はい / いいえ」で答えます。途中で閉じても、この端末では続きから再開できます。
+      </p>
+    </div>
+    ${canResume ? `<button class="start" onclick="resumeCheck()">つづきから再開</button>` : ``}
+    <button class="start" onclick="restartFromBeginning()">最初からはじめる</button>
+  `;
+}
+
+function resumeCheck(){
+  currentIndex = answers.length;
+  renderQuestion();
+}
+
+function restartFromBeginning(){
+  localStorage.removeItem(STORAGE_KEY);
+  answers = [];
+  currentIndex = 0;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  if(currentIndex >= questions.length){
+    renderResult();
+    return;
+  }
+
+  const q = questions[currentIndex];
+  const progress = ((currentIndex + 1) / questions.length) * 100;
+
+  app.innerHTML = `
+    <div class="progress">${currentIndex + 1} / ${questions.length}</div>
+    <div class="bar"><div class="barInner" style="width:${progress}%"></div></div>
+    <div class="domain">${q[1]}</div>
+    <div class="q">${q[2]}</div>
+    <div class="grid">
+      <button class="yes" onclick="answerQuestion(1)">はい</button>
+      <button class="no" onclick="answerQuestion(0)">いいえ</button>
+    </div>
+    <button class="back" onclick="goBack()">← 戻る</button>
+  `;
+}
+
+function answerQuestion(value){
+  answers[currentIndex] = value;
+  currentIndex++;
+  saveAnswers();
+  renderQuestion();
+}
+
+function goBack(){
+  if(currentIndex > 0){
+    currentIndex--;
+    answers = answers.slice(0, currentIndex);
+    saveAnswers();
+    renderQuestion();
+  }else{
+    startScreen();
+  }
+}
+
+function calcResult(){
+  const scores = {house:0, iso:0, life:0, health:0, money:0, end:0};
+
+  questions.forEach((q, idx) => {
+    scores[q[0]] += answers[idx] || 0;
+  });
+
+  const total = answers.reduce((sum, v) => sum + (v || 0), 0);
+  const sorted = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+
+  return {scores, total, sorted};
+}
+
+function getStateTitle(total){
+  if(total <= 4) return "今はおおむね安心です";
+  if(total <= 9) return "少し気になるところがあります";
+  if(total <= 14) return "見直しのタイミングです";
+  if(total <= 19) return "早めに相談を考えたい状態です";
+  if(total <= 24) return "支援を具体的に考えたい状態です";
+  return "早めの対応が特に大切な状態です";
+}
+
+function getStateMessage(total){
+  if(total <= 4){
+    return "今は大きな不安が前面に出ていない可能性があります。ただし、安心な今のうちに連絡先や住まいの将来像を少し整理しておくと、後の判断がしやすくなります。";
+  }
+  if(total <= 9){
+    return "まだ深刻化する前の段階でも、小さな変化がいくつか見え始めている可能性があります。今のうちに相談先を持っておくことが、将来の安心につながります。";
+  }
+  if(total <= 14){
+    return "暮らしのいくつかの領域で、判断を先送りしやすい状態が見えています。志木モデルでは、この段階で立ち止まって整理することが大切だと考えます。";
+  }
+  if(total <= 19){
+    return "住まい・健康・人とのつながり・お金などの変化が重なり始めています。一人で抱え込まず、地域包括支援センターなどにつながることが重要です。";
+  }
+  if(total <= 24){
+    return "複数の領域で課題が重なっている可能性があります。志木モデルでは、社会福祉士が本人の思いや状況を整理し、必要な支援につなぐことを重視します。";
+  }
+  return "判断の先送りが続くと、暮らしの不安がさらに大きくなる可能性があります。今の段階で社会福祉士を中心とする支援につながることが大切です。";
+}
+
+function topRiskDomains(sorted){
+  const positive = sorted.filter(item => item[1] > 0);
+  if(positive.length === 0){
+    return sorted.slice(0,2);
+  }
+  return positive.slice(0,2);
+}
+
+function renderRiskCards(topDomains){
+  let html = "";
+  topDomains.forEach(([key, score]) => {
+    const info = domainInfo[key];
+    const width = Math.min(score * 20, 100);
+    html += `
+      <div class="riskCard">
+        <div class="riskLabel">${info.label}</div>
+        <div class="riskScore">${score} / 5</div>
+        <div class="meter"><div class="meterIn" style="width:${width}%"></div></div>
+        <p>${info.change}</p>
+      </div>
+    `;
+  });
+  return html;
+}
+
+function renderChanges(topDomains){
+  let html = "<ul>";
+  topDomains.forEach(([key]) => {
+    html += `<li>${domainInfo[key].change}</li>`;
+  });
+  html += "<li>変化が小さいうちに整理を始めることが、判断の先送りを防ぐことにつながります。</li>";
+  html += "</ul>";
+  return html;
+}
+
+function renderFirstSteps(topDomains){
+  let html = "<ul>";
+  topDomains.forEach(([key]) => {
+    html += `<li>${domainInfo[key].firstStep}</li>`;
+  });
+  html += "<li>必要に応じて、地域包括支援センターに相談し、社会福祉士と一緒に状況を整理することが大切です。</li>";
+  html += "</ul>";
+  return html;
+}
+
+function renderRiskLinks(topDomains){
+  let html = "";
+  const used = new Set();
+
+  topDomains.forEach(([key]) => {
+    const info = domainInfo[key];
+    info.notes.forEach(note => {
+      if(!used.has(note.url)){
+        used.add(note.url);
+        html += `<a class="note" href="${note.url}" target="_blank" rel="noopener noreferrer">${note.title}</a>`;
+      }
+    });
+  });
+
+  return html;
+}
+
+function renderResult(){
+  const result = calcResult();
+  const topDomains = topRiskDomains(result.sorted);
+
+  app.innerHTML = `
+    <h1>チェック結果</h1>
+
+    <div class="resultBox">
+      <div class="stateTitle">${getStateTitle(result.total)}</div>
+      <div class="stateSub">合計 ${result.total} / 30</div>
+    </div>
+
+    <div class="section">
+      <h2>今の状態</h2>
+      <div class="subBox">
+        <p>
+          このチェックで大切なのは、点数そのものではなく、<strong>どこで判断が止まりやすくなっているか</strong>に気づくことです。
+        </p>
+        <p>
+          志木モデルでは、空き家は結果であり、その前にある暮らしの変化や判断の先送りに早く気づくことが重要だと考えます。
+        </p>
+        <p>${getStateMessage(result.total)}</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>気になる分野</h2>
+      ${renderRiskCards(topDomains)}
+    </div>
+
+    <div class="section">
+      <h2>このままだと起きやすい変化</h2>
+      ${renderChanges(topDomains)}
+    </div>
+
+    <div class="section">
+      <h2>最初の一歩</h2>
+      ${renderFirstSteps(topDomains)}
+    </div>
+
+    <div class="section">
+      <h2>相談先</h2>
+      <div class="subBox">
+        <p>
+          志木モデルでは、<strong>社会福祉士がハブ</strong>となって、本人の思いや生活状況を整理し、必要に応じて保健師・主任ケアマネジャー・医療・法律・住まい・金融などの支援につなぐ考え方を重視しています。
+        </p>
+        <p>
+          まずは地域包括支援センターに相談し、今の状況を一緒に整理することが入口になります。
+        </p>
+      </div>
+      <a class="tel" href="tel:0484718201">志木市高齢者あんしん相談センター（中央） 048-471-8201</a>
+      <a class="tel" href="tel:0484713555">志木市高齢者あんしん相談センター（南部） 048-471-3555</a>
+      <a class="tel" href="tel:0484714165">志木市高齢者あんしん相談センター（北部） 048-471-4165</a>
+    </div>
+
+    <div class="section">
+      <h2>関連リンク</h2>
+      <p>気になる分野に合わせて、関連するオンラインセミナー note を表示しています。</p>
+      ${renderRiskLinks(topDomains)}
+      <a class="fixed" href="https://www.youtube.com/@Shiki-Model" target="_blank" rel="noopener noreferrer">固定リンク｜志木モデルYouTubeリンク</a>
+    </div>
+
+    <button class="restart" onclick="restartToTop()">もう一度チェックする</button>
+  `;
+}
+
+function restartToTop(){
+  localStorage.removeItem(STORAGE_KEY);
+  answers = [];
+  currentIndex = 0;
+  startScreen();
+}
+
+window.resumeCheck = resumeCheck;
+window.restartFromBeginning = restartFromBeginning;
+window.answerQuestion = answerQuestion;
+window.goBack = goBack;
+window.restartToTop = restartToTop;
+
+startScreen();
+</script>
+</body>
+</html>
